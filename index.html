@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mike Torrico — Editor de video</title>
 <link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.tiktok.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bricolage+Grotesque:wght@400;700;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -201,12 +202,12 @@ function moveV(list,v,d){var i=list.indexOf(v),base=posOf(list,v),j=i+d;while(j>
 function mig(d){if(!Array.isArray(d.sections))d.sections=[{title:(d.text&&d.text.workTitle)||'Trabajos seleccionados',videos:Array.isArray(d.videos)?d.videos:[]}];delete d.videos;if(!d.sections.length)d.sections.push({title:'Trabajos seleccionados',videos:[]});d.sections.forEach(function(sc){if(!Array.isArray(sc.videos))sc.videos=[];pack(sc.videos)});return d}
 function theme(){var r=document.documentElement.style;for(var k in S.colors)if(okc(S.colors[k]))r.setProperty('--'+k,S.colors[k])}
 function bg(v){var g='linear-gradient(160deg,'+(okc(v.c1)?v.c1:'#999')+','+(okc(v.c2)?v.c2:'#ddd')+')';return v.cover&&okurl(v.cover)?'background:url("'+v.cover+'") center/cover,'+g:'background:'+g}
-function src(u){if(!u)return null;u=u.trim();var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);if(m)return{k:'i',t:'y',u:'https://www.youtube.com/embed/'+m[1]+'?autoplay=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1'};m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return{k:'i',t:'v',u:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&controls=0&title=0&byline=0&portrait=0'};return okurl(u)?{k:'v',u:u}:null}
+function src(u){if(!u)return null;u=u.trim();var tk=u.match(/tiktok\.com\/[^?#]*?(?:video|photo|v1|v2)\/(\d{10,25})/);if(tk)return{k:'i',t:'t',u:'https://www.tiktok.com/player/v1/'+tk[1]+'?autoplay=1&controls=0&music_info=0&description=0&rel=0&closed_caption=0&progress_bar=0'};if(/tiktok\.com/.test(u))return{k:'e',msg:'Pega el link completo de TikTok (el que tiene /video/ y un número).'};var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);if(m)return{k:'i',t:'y',u:'https://www.youtube.com/embed/'+m[1]+'?autoplay=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1'};m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return{k:'i',t:'v',u:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1&controls=0&title=0&byline=0&portrait=0'};return okurl(u)?{k:'v',u:u}:null}
 function stopAll(){document.querySelectorAll('#mdl .card').forEach(function(c){if(c._stop)c._stop()})}
 function note(c,m){var n=h('div',{class:'note'},m);c.append(n);setTimeout(function(){n.remove()},2800)}
 var io=null;
 function getIO(){if(io||!window.IntersectionObserver)return io;io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target._vis)e.target._vis(e.isIntersecting)})},{rootMargin:'1500px 0px'});return io}
-function prev(u){if(!u)return null;u=u.trim();var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);if(m)return{k:'i',u:'https://www.youtube.com/embed/'+m[1]+'?autoplay=1&mute=1&controls=0&enablejsapi=1&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&fs=0'};m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return{k:'i',u:'https://player.vimeo.com/video/'+m[1]+'?background=1&autoplay=1&muted=1&loop=1'};return okurl(u)?{k:'v',u:u}:null}
+function prev(u){if(!u)return null;u=u.trim();var tk=u.match(/tiktok\.com\/[^?#]*?(?:video|photo|v1|v2)\/(\d{10,25})/);if(tk)return{k:'i',u:'https://www.tiktok.com/player/v1/'+tk[1]+'?autoplay=1&muted=1&loop=1&controls=0&music_info=0&description=0&rel=0&closed_caption=0&progress_bar=0'};if(/tiktok\.com/.test(u))return null;var m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);if(m)return{k:'i',u:'https://www.youtube.com/embed/'+m[1]+'?autoplay=1&mute=1&controls=0&enablejsapi=1&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&fs=0'};m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return{k:'i',u:'https://player.vimeo.com/video/'+m[1]+'?background=1&autoplay=1&muted=1&loop=1'};return okurl(u)?{k:'v',u:u}:null}
 var pvc={};
 var pvf=[];
 function yt(f,fn,a){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:a===undefined?[]:[a]}),'*')}catch(e){}}
@@ -262,7 +263,15 @@ function card(v,si,vi,big){
   function arm(){clearTimeout(t);t=setTimeout(idle,T)}
   function ui(p){playing=p;pb.textContent=p?'❚❚':'▶';if(p)arm();else{clearTimeout(t);c.classList.remove('idle')}}
   var doPlay=function(){},doPause=function(){},doMute=function(){};
-  if(!s){c.append(vl);note(c,'Este video aún no tiene link.')}
+  if(!s||s.k==='e'){c.append(vl);note(c,s?s.msg:'Este video aún no tiene link.')}
+  else if(s.t==='t'){
+    var tc=function(f,a){try{fr.contentWindow.postMessage({type:f,value:a,'x-tiktok-player':true},'*')}catch(e){}};
+    fr=h('iframe',{src:s.u,allow:'autoplay; fullscreen; picture-in-picture',allowfullscreen:'',title:v.title||'Video'});
+    doPlay=function(){if(!fr._st){fr.src=s.u}else tc('play');ui(true)};doPause=function(){tc('pause');ui(false)};doMute=function(m){tc(m?'mute':'unMute')};
+    var onm=function(e){if(!fr||e.source!==fr.contentWindow)return;var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d||!d['x-tiktok-player'])return;if(d.type==='onStateChange'){if(d.value===1){fr._st=true;ui(true)}else if(d.value===2||d.value===0){fr._st=true;ui(false)}}};
+    window.addEventListener('message',onm);c._off=function(){window.removeEventListener('message',onm)};
+    c.append(fr,vl);ui(true)
+  }
   else if(s.k==='i'){
     var vim=s.t==='v',cmd=function(f,a){try{fr.contentWindow.postMessage(JSON.stringify(vim?{method:f,value:a}:{event:'command',func:f,args:a===undefined?[]:[a]}),'*')}catch(e){}};
     fr=h('iframe',{src:s.u,allow:'autoplay; fullscreen; picture-in-picture',allowfullscreen:'',title:v.title||'Video'});
@@ -278,7 +287,7 @@ function card(v,si,vi,big){
     doPlay=function(){var p=vd.play();if(p&&p.catch)p.catch(function(){ui(false)})};doPause=function(){vd.pause()};doMute=function(m){vd.muted=m};
     c.append(vd,vl);doPlay()
   }
-  var tog=function(){if(!s)return;playing?doPause():doPlay()};
+  var tog=function(){if(!s||s.k==='e')return;playing?doPause():doPlay()};
   vl.onclick=tog;pb.onclick=tog;
   mb.onclick=function(){muted=!muted;doMute(muted);mb.textContent=muted?'🔇':'🔊'};
   cb.onclick=function(){if(!fr)return;fr._cc=!fr._cc;if(fr._cc){ytA(fr,'loadModule',['captions']);ytA(fr,'setOption',['captions','track',{languageCode:(document.documentElement.lang||'es').slice(0,2)}])}else{nocc(fr)}cb.classList.toggle('off',!fr._cc)};
