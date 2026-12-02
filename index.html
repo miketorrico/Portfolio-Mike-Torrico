@@ -1,14 +1,29 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark"><head>
+<html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mike Torrico — Editor de video</title>
+<meta name="description" content="Mike Torrico, editor de video en Santa Cruz, Bolivia. Edición, ritmo y narrativa para marcas y creadores. Mira mis trabajos y hablemos de tu proyecto.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://miketorrico.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121110'/%3E%3Ctext x='32' y='45' font-family='Impact,Anton,sans-serif' font-size='34' text-anchor='middle' fill='%23ff6a4d'%3EMT%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mike Torrico">
+<meta property="og:locale" content="es_BO">
+<meta property="og:title" content="Mike Torrico — Editor de video">
+<meta property="og:description" content="Edición, ritmo y narrativa para marcas y creadores. Mira mis trabajos y hablemos de tu proyecto.">
+<meta property="og:url" content="https://miketorrico.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mike Torrico — Editor de video">
+<meta name="twitter:description" content="Edición, ritmo y narrativa para marcas y creadores.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mike Torrico","jobTitle":"Editor de video","url":"https://miketorrico.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"}}</script>
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://www.tiktok.com">
-<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bricolage+Grotesque:wght@400;700;800&amp;display=swap" rel="stylesheet">
 <style>
-:root{--vw:1vw;--bg:#f4f0e8;--ink:#141414;--ac:#ff4d2e;--cd:#e9e3d6;--mu:color-mix(in srgb,var(--ink) 55%,transparent);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--vw:1vw;--bg:#121110;--ink:#f4f0e8;--ac:#ff6a4d;--cd:#1d1b19;--mu:color-mix(in srgb,var(--ink) 55%,transparent);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -32,7 +47,6 @@ h2.role{font-size:min(calc(var(--vw)*12),16vh);color:var(--ac)}
 .ct p{margin:0 0 10px;color:var(--mu)}
 .ct a{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,calc(var(--vw)*9),120px);color:var(--ink);text-decoration:none;border-bottom:5px solid var(--ac)}
 .ct small{display:block;margin-top:44px;color:var(--mu)}
-.f textarea{padding:9px 10px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111;resize:vertical;font:inherit;font-weight:400}
 @container (width>=0px){.grid{--cols:4;--hs:4}}
 @container (min-width:520px){.grid{--cols:6;--hs:3}}
 @container (min-width:760px){.grid{--cols:8;--hs:4}}
@@ -45,7 +59,6 @@ h2.role{font-size:min(calc(var(--vw)*12),16vh);color:var(--ac)}
 .card.rv{opacity:0}
 .card.ent{animation:cin .38s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes cin{from{opacity:0;transform:translateY(20px) scale(.96)}}
-.card .num{position:absolute;top:14px;left:16px;color:#fff;font-weight:800;font-size:14px;mix-blend-mode:difference}
 .ico{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;color:#141414;display:grid;place-items:center;font-size:20px;padding-left:3px;transition:transform .25s}
 .card:hover .ico{transform:scale(1.12)}
 .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none;background:#000}
@@ -115,9 +128,6 @@ iframe.pv{inset:auto;top:0;left:50%;width:auto;aspect-ratio:16/9;transform:trans
 .row{display:flex;gap:8px;flex-wrap:wrap}
 details.box summary{cursor:pointer;font-weight:800}
 .hint{font-size:12px;color:#777;margin:0}
-.hr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-weight:700;cursor:pointer}
-.hr input{width:18px;height:18px;accent-color:#ff4d2e}
-.st{font-size:13px;min-height:18px}
 
 /* VENTANA DE CONTACTO */
 .cw{margin:auto;width:100%;max-width:1040px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -188,16 +198,23 @@ body.adm{overflow-x:hidden}
 .rm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer}
 .rm input{width:16px;height:16px;accent-color:#ff4d2e}
 </style>
-<style>artifact-sync,artifact-local{display:contents}</style></head>
+</head>
 <body>
-<div id="app"></div>
+<div id="app"><div id="site">
+<header class="hero">
+<div class="top"><b>Editor de video</b><span>Disponible para proyectos</span></div>
+<div class="mid"><h1>Mike Torrico</h1><h2 class="role">Editor de video</h2></div>
+<div class="bot"><p>Edición, ritmo y narrativa para marcas y creadores.</p><a href="#trabajos">Ver trabajos ↓</a></div>
+</header>
+<!-- PRERENDER:SECCIONES (aquí va la sección de trabajos con los títulos reales) -->
+<footer class="ct"><p>¿Trabajamos juntos?</p><a href="mailto:miguelctorrico@gmail.com">Hablemos →</a><small>© 2026 Mike Torrico</small></footer>
+</div></div>
 <script type="application/json" id="state">{"colors": {"bg": "#121110", "ink": "#f4f0e8", "ac": "#ff6a4d", "cd": "#1d1b19"}, "text": {"top1": "Editor de video", "top2": "Disponible para proyectos", "name": "Mike Torrico", "role": "Editor de video", "tagline": "Edición, ritmo y narrativa para marcas y creadores.", "scroll": "Ver trabajos ↓", "workTitle": "Trabajos seleccionados", "contactLead": "¿Trabajamos juntos?", "contactBtn": "Hablemos →", "email": "miguelctorrico@gmail.com", "footer": "© 2026 Mike Torrico", "phone": "+591 76355746", "contactDesc": "Escríbeme y conversemos sobre tu próximo proyecto.", "waMsg": "Hola Mike, vi tu portafolio y me gustaría hablar sobre un proyecto."}, "videos": [{"title": "Título del video", "cat": "Reel · 2026", "url": "", "cover": "", "c1": "#ff4d2e", "c2": "#ffb199"}, {"title": "Título del video", "cat": "Publicidad · 2026", "url": "", "cover": "", "c1": "#2b59ff", "c2": "#9fb4ff"}, {"title": "Título del video", "cat": "Redes · 2026", "url": "", "cover": "", "c1": "#12a37f", "c2": "#9be3cf"}, {"title": "Título del video", "cat": "Videoclip · 2025", "url": "", "cover": "", "c1": "#f2b705", "c2": "#ffe38a"}, {"title": "Título del video", "cat": "Documental · 2025", "url": "", "cover": "", "c1": "#8a3ffc", "c2": "#d0b0ff"}, {"title": "Título del video", "cat": "Reel · 2025", "url": "", "cover": "", "c1": "#e5367a", "c2": "#ffb0cf"}]}</script>
 <script>
 (function(){
 var SB='https://kxulggqfhzubaepvnnpz.supabase.co',SK='sb_publishable_ASGM7teo5QNNRbgV7pDY4g_bUgoDiPY';
 var S=mig(JSON.parse(document.getElementById('state').textContent)),S0=JSON.stringify(S),dirty=false,tab='t',pubBtn,app=document.getElementById('app');
 var h=function(t,a){var e=document.createElement(t);a=a||{};for(var k in a){var v=a[k];if(k==='class')e.className=v;else if(k==='style')e.style.cssText=v;else if(k.slice(0,2)==='on')e[k]=v;else if(v!=null)e.setAttribute(k,v)}for(var i=2;i<arguments.length;i++){[].concat(arguments[i]).forEach(function(c){if(c!=null&&c!==false)e.append(c)})}return e};
-var use=function(n){return window.claude&&claude.use?claude.use(n).catch(function(){return null}):Promise.resolve(null)};
 var okc=function(c){return /^#[0-9a-f]{6}$/i.test(c)};
 var okurl=function(u){return typeof u==='string'&&(u.indexOf('/_blob/')===0||u.indexOf('https://')===0)};
 function place(list,cols){var g=[],out=[];list.forEach(function(v){var w=v.o==='h'?Math.min(3,cols):1,r=0,c=0,ok=false;while(!ok){for(c=0;c+w<=cols;c++){var f=true;for(var k=0;k<w;k++)if(g[r]&&g[r][c+k]){f=false;break}if(f){ok=true;break}}if(!ok)r++}for(var k=0;k<w;k++)(g[r]=g[r]||[])[c+k]=1;out.push({v:v,r:r,c:c})});return out}
@@ -330,7 +347,6 @@ function site(){
 var rt;function mark(){dirty=true;theme();if(pubBtn)pubBtn.textContent='Guardar y publicar ●';clearTimeout(rt);rt=setTimeout(flush,250)}
 function flush(){clearTimeout(rt);site();if(document.querySelector('#mdl .mo.cm'))openC(true)}
 var curM=0,curS=0;
-function ytid(u){var m=(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);return m?m[1]:null}
 function closeM(){stopAll();var m=document.getElementById('mdl');if(m)m.replaceChildren()}
 function openM(si,i){
   var L=S.sections[si].videos,n=L.length;if(!n)return;i=((i%n)+n)%n;curS=si;curM=i;var v=L[i];stopAll();
@@ -487,7 +503,7 @@ function panel(){
   var T=[['t','Página'],['v','Secciones']];
   document.getElementById('adm').replaceChildren(h('aside',{class:'dr'},resizer(),h('div',{class:'dh'},h('div',{class:'r'},h('b',{},'Administrador'),h('div',{class:'row'},pubBtn,h('button',{class:'b s',onclick:leave},'Salir'),h('button',{class:'b s',onclick:signOut,title:'Cerrar sesión en este dispositivo'},'Cerrar sesión'))),h('div',{class:'tabs'},T.map(function(t){return h('button',{'data-t':t[0],onclick:function(){setTab(t[0])}},t[1])}))),h('div',{id:'dbody',style:'flex:1;min-height:0;overflow:auto'})));
   body();goTab()}
-app.append(h('div',{id:'site'}),h('div',{id:'mdl'}),h('div',{id:'adm'}),h('div',{id:'dlg'}),h('div',{id:'tst'}));
+app.append(h('div',{id:'mdl'}),h('div',{id:'adm'}),h('div',{id:'dlg'}),h('div',{id:'tst'}));
 try{var cd=JSON.parse(localStorage.getItem('mt_cache'));if(cd&&cd.colors&&cd.text&&(Array.isArray(cd.sections)||Array.isArray(cd.videos))){S=mig(cd);S0=JSON.stringify(S)}}catch(e){}
 theme();site();
 (async function(){try{var c=new AbortController(),t=setTimeout(function(){c.abort()},8000),r=await fetch(SB+'/rest/v1/site_content?id=eq.1&select=data',{headers:{apikey:SK},signal:c.signal,cache:'no-store'});clearTimeout(t);if(!r.ok)return;var rows=await r.json(),d=rows[0]&&rows[0].data;if(!d||!d.colors||!d.text||!(Array.isArray(d.sections)||Array.isArray(d.videos))||dirty)return;var raw=JSON.stringify(d);try{localStorage.setItem('mt_cache',raw)}catch(x){}var ns=mig(d);if(JSON.stringify(ns)===JSON.stringify(S)){S0=JSON.stringify(S);return}S=ns;S0=JSON.stringify(S);theme();site();if(document.querySelector('.dr'))body()}catch(e){}})();
