@@ -219,7 +219,7 @@ window.addEventListener('message',function(e){
   var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}
   if(!d||typeof d!=='object'||!d['x-tiktok-player'])return;
   for(var k=ttf.length-1;k>=0;k--){var f=ttf[k];if(!f.isConnected){ttf.splice(k,1);continue}
-    if(f.contentWindow===e.source){f._lm=Date.now();
+    if(f.contentWindow===e.source){f._lm=Date.now();if(d.type==='onPlayerReady'){ttc(f,'mute');ttc(f,'play')}
       if(d.type==='onCurrentTime'&&d.value&&typeof d.value==='object'){f._ct=d.value.currentTime||0;f._dur=d.value.duration||f._dur}
       if(d.type==='onStateChange'&&d.value===0)ttRestart(f);
       return}}});
@@ -234,13 +234,13 @@ function hookYT(f){pvf.push(f);f.addEventListener('load',function(){ytListen(f)}
 window.addEventListener('message',function(e){
   for(var k=pvf.length-1;k>=0;k--){var f=pvf[k];if(!f.isConnected){pvf.splice(k,1);continue}if(f.contentWindow!==e.source)continue;
     var d;try{d=JSON.parse(e.data)}catch(x){return}
-    if(!f._ok){f._ok=true;later(f)}
+    if(!f._ok){f._ok=true;later(f);yt(f,'mute');yt(f,'playVideo')}
     if(d.event==='onApiChange'||d.event==='onStateChange')nocc(f);
     var st=d.event==='onStateChange'?d.info:(d.info&&d.info.playerState);
     if(st===0){var t=Date.now();if(!f._lt||t-f._lt>1000){f._lt=t;yt(f,'seekTo',0);yt(f,'playVideo')}}
     return}});
 var qv=[],pk=false;
-function pumpV(){if(pk)return;pk=true;setTimeout(function run(){var c=qv.shift();if(!c){pk=false;return}if(c.isConnected&&c._vis)c._vis(true);setTimeout(run,350)},700)}
+function pumpV(){if(pk)return;pk=true;setTimeout(function run(){var c=qv.shift();if(!c){pk=false;return}if(c.isConnected&&c._vis)c._vis(true);setTimeout(run,150)},0)}
 function preview(c,v,i){
   var pv=prev(v.url);if(!pv)return;
   c.classList.add('hp');var el=null;
@@ -485,8 +485,9 @@ function panel(){
   document.getElementById('adm').replaceChildren(h('aside',{class:'dr'},resizer(),h('div',{class:'dh'},h('div',{class:'r'},h('b',{},'Administrador'),h('div',{class:'row'},pubBtn,h('button',{class:'b s',onclick:leave},'Salir'),h('button',{class:'b s',onclick:signOut,title:'Cerrar sesión en este dispositivo'},'Cerrar sesión'))),h('div',{class:'tabs'},T.map(function(t){return h('button',{'data-t':t[0],onclick:function(){setTab(t[0])}},t[1])}))),h('div',{id:'dbody',style:'flex:1;min-height:0;overflow:auto'})));
   body();goTab()}
 app.append(h('div',{id:'site'}),h('div',{id:'mdl'}),h('div',{id:'adm'}),h('div',{id:'dlg'}),h('div',{id:'tst'}));
+try{var cd=JSON.parse(localStorage.getItem('mt_cache'));if(cd&&cd.colors&&cd.text&&(Array.isArray(cd.sections)||Array.isArray(cd.videos))){S=mig(cd);S0=JSON.stringify(S)}}catch(e){}
 theme();site();
-(async function(){try{var c=new AbortController(),t=setTimeout(function(){c.abort()},8000),r=await fetch(SB+'/rest/v1/site_content?id=eq.1&select=data',{headers:{apikey:SK},signal:c.signal,cache:'no-store'});clearTimeout(t);if(!r.ok)return;var rows=await r.json(),d=rows[0]&&rows[0].data;if(!d||!d.colors||!d.text||!(Array.isArray(d.sections)||Array.isArray(d.videos))||dirty)return;S=mig(d);S0=JSON.stringify(S);theme();site();if(document.querySelector('.dr'))body()}catch(e){}})();
+(async function(){try{var c=new AbortController(),t=setTimeout(function(){c.abort()},8000),r=await fetch(SB+'/rest/v1/site_content?id=eq.1&select=data',{headers:{apikey:SK},signal:c.signal,cache:'no-store'});clearTimeout(t);if(!r.ok)return;var rows=await r.json(),d=rows[0]&&rows[0].data;if(!d||!d.colors||!d.text||!(Array.isArray(d.sections)||Array.isArray(d.videos))||dirty)return;var raw=JSON.stringify(d);try{localStorage.setItem('mt_cache',raw)}catch(x){}var ns=mig(d);if(JSON.stringify(ns)===JSON.stringify(S)){S0=JSON.stringify(S);return}S=ns;S0=JSON.stringify(S);theme();site();if(document.querySelector('.dr'))body()}catch(e){}})();
 var ok=false;try{ok=sessionStorage.getItem('mt_adm')==='1'}catch(x){}
 if(ok)panel();else if(location.hash==='#admin')login();
 try{if(sessionStorage.getItem('mt_saved')==='1'){sessionStorage.removeItem('mt_saved');toast('Cambios guardados')}}catch(x){}
